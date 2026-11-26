@@ -1,0 +1,54 @@
+name: SBOM
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sbom:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          pip install -e .
+
+      - name: Unit tests
+        run: |
+          . .venv/bin/activate
+          python -m unittest discover -s tests -v
+
+      - name: Generate SBOM
+        run: |
+          . .venv/bin/activate
+          sbom-tool scan examples/sample -n demo -o sbom.cdx.json
+
+      - name: Check vulnerabilities (OSV)
+        # The sample project has known-vulnerable versions on purpose, so this
+        # step is allowed to fail here. Remove continue-on-error when you point
+        # the workflow at a real project so findings fail the build.
+        continue-on-error: true
+        run: |
+          . .venv/bin/activate
+          python -m sbom_tool.vulns sbom.cdx.json | tee vuln-report.txt
+
+      - name: Upload SBOM and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: |
+            sbom.cdx.json
+            vuln-report.txt
