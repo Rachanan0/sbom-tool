@@ -31,6 +31,8 @@ def main(argv=None):
     s.add_argument("path")
     s.add_argument("-o", "--output", help="output file (default: stdout)")
     s.add_argument("-n", "--name", help="project name (default: directory name)")
+    s.add_argument("--licenses", action="store_true",
+                   help="look up licenses for pinned pip packages on PyPI (needs internet)")
     args = p.parse_args(argv)
 
     target = Path(args.path).resolve()
@@ -49,6 +51,10 @@ def main(argv=None):
         return 1
 
     bom = build_bom(name, results)
+    if args.licenses:
+        from .licenses import enrich
+        found, missing = enrich(bom)
+        print(f"licenses: {found} found, {missing} not found", file=sys.stderr)
     text = json.dumps(bom, indent=2)
     if args.output:
         Path(args.output).write_text(text + "\n", encoding="utf-8")

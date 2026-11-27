@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:30ba933c-d5c7-4410-9eb1-9b8016b8c0a3",
+  "serialNumber": "urn:uuid:79fc9dc2-8b62-449c-8fa9-f5270f8f32cd",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-26T10:01:38+00:00",
+    "timestamp": "2026-11-27T06:45:49+00:00",
     "tools": {
       "components": [
         {
@@ -129,7 +129,14 @@
       "name": "pyyaml",
       "purl": "pkg:pypi/pyyaml@6.0.1",
       "scope": "required",
-      "version": "6.0.1"
+      "version": "6.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ]
     },
     {
       "type": "library",
@@ -142,6 +149,13 @@
         {
           "alg": "SHA-256",
           "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License"
+          }
         }
       ]
     }
