@@ -34,8 +34,20 @@ def check(bom):
                     "id": v["id"],
                     "aliases": [a for a in d.get("aliases", []) if a.startswith("CVE-")],
                     "summary": d.get("summary", "(no summary)"),
+                    "severity": (d.get("database_specific") or {}).get("severity", "UNKNOWN"),
                 })
-    return findings, skipped
+    merged = {}
+    for f in findings:
+        key = (f["component"], f["aliases"][0] if f["aliases"] else f["id"])
+        cur = merged.setdefault(key, {**f, "ids": []})
+        cur["ids"].append(f["id"])
+        if cur["summary"] == "(no summary)":
+            cur["summary"] = f["summary"]
+        if cur["severity"] == "UNKNOWN":
+            cur["severity"] = f["severity"]
+    order = {"CRITICAL": 0, "HIGH": 1, "MODERATE": 2, "MEDIUM": 2, "LOW": 3, "UNKNOWN": 4}
+    out = sorted(merged.values(), key=lambda x: (order.get(x["severity"], 4), x["component"]))
+    return out, skipped
 
 
 def main():
@@ -44,9 +56,9 @@ def main():
         return 2
     bom = json.load(open(sys.argv[1]))
     findings, skipped = check(bom)
-    for f in sorted(findings, key=lambda x: x["component"]):
-        ids = ", ".join([f["id"]] + f["aliases"])
-        print(f"{f['component']:<28} {ids}\n    {f['summary'][:110]}")
+    for f in findings:
+        ids = ", ".join(dict.fromkeys(f["ids"] + f["aliases"]))
+        print(f"[{f['severity']}] {f['component']:<26} {ids}\n    {f['summary'][:110]}")
     print(f"\n{len(findings)} advisories found; {skipped} unpinned component(s) skipped",
           file=sys.stderr)
     return 1 if findings else 0

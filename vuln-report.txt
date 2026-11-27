@@ -1,0 +1,36 @@
+@babel/core@7.23.0           GHSA-4x5r-pxfx-6jf8, CVE-2026-49356
+    @babel/core: Arbitrary File Read via sourceMappingURL Comment
+djangorestframework@3.14.0   GHSA-2m8g-3cmr-wg3w, CVE-2026-73228
+    Django REST framework: Potential bypass of Django `DATA_UPLOAD_MAX_MEMORY_SIZE` when parsing oversized JSON an
+djangorestframework@3.14.0   GHSA-33wh-fxxf-88vv, CVE-2026-114138
+    Django REST framework: Accept header with many large quoted parameters burns ~19s of CPU per request in conten
+djangorestframework@3.14.0   GHSA-3547-9m27-7rxg, CVE-2026-114136
+    Django REST framework: JSONParser applies an attacker-named codec to the request stream
+djangorestframework@3.14.0   GHSA-g47c-3xmw-q6m2, CVE-2026-73229
+    Django REST framework: AdminRenderer may disclose GET-protected data when rendering invalid write requests
+djangorestframework@3.14.0   GHSA-gw84-84pc-xp82, CVE-2024-21520
+    Cross-site Scripting in djangorestframework
+djangorestframework@3.14.0   GHSA-xw6w-gcfp-cf8m, CVE-2026-114137
+    Django REST framework: TokenProxy.delete() reports success and revokes nothing
+djangorestframework@3.14.0   PYSEC-2026-1304, CVE-2024-21520
+    Cross-site Scripting in djangorestframework
+djangorestframework@3.14.0   PYSEC-2026-3827, CVE-2026-73228
+    Django REST framework: Potential bypass of Django `DATA_UPLOAD_MAX_MEMORY_SIZE` when parsing oversized JSON an
+djangorestframework@3.14.0   PYSEC-2026-3828, CVE-2026-73229
+    Django REST framework: AdminRenderer may disclose GET-protected data when rendering invalid write requests
+express@4.18.2               GHSA-qw6h-vgh9-j6wx, CVE-2024-43796
+    express vulnerable to XSS via response.redirect()
+express@4.18.2               GHSA-rv95-896h-c2vc, CVE-2024-29041
+    Express.js Open Redirect in malformed URLs
+requests@2.31.0              GHSA-9hjg-9r4m-mvj7, CVE-2024-47081
+    Requests vulnerable to .netrc credentials leak via malicious URLs
+requests@2.31.0              GHSA-9wx4-h78v-vm56, CVE-2024-35195
+    Requests `Session` object does not verify requests after making first request with verify=False
+requests@2.31.0              GHSA-gc5v-m9x4-r6x2, CVE-2026-25645
+    Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function
+requests@2.31.0              PYSEC-2026-1872, CVE-2024-47081
+    Requests vulnerable to .netrc credentials leak via malicious URLs
+requests@2.31.0              PYSEC-2026-1873, CVE-2024-35195
+    Requests `Session` object does not verify requests after making first request with verify=False
+requests@2.31.0              PYSEC-2026-2275, CVE-2026-25645
+    (no summary)
