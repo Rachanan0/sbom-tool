@@ -33,7 +33,7 @@ class PipTests(unittest.TestCase):
         self.c, _, self.direct = scan_requirements(SAMPLE / "requirements.txt")
 
     def test_names_normalized_and_recursive(self):
-        self.assertIn("pkg:pypi/django-rest-framework@3.14.0", self.c)
+        self.assertIn("pkg:pypi/djangorestframework@3.14.0", self.c)
         self.assertIn("pkg:pypi/pyyaml@6.0.1", self.c)
 
     def test_unpinned_has_no_version(self):
