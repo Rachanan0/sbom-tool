@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:1016431d-b65c-4a84-945b-bf9360ee8745",
+  "serialNumber": "urn:uuid:0559a165-22ab-46ae-ae31-824bf186e3ad",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-27T07:14:04+00:00",
+    "timestamp": "2026-11-27T07:16:52+00:00",
     "tools": {
       "components": [
         {
@@ -112,7 +112,7 @@
       "licenses": [
         {
           "license": {
-            "name": "BSD License"
+            "id": "BSD-3-Clause"
           }
         }
       ]
@@ -140,7 +140,7 @@
       "licenses": [
         {
           "license": {
-            "name": "MIT License"
+            "id": "MIT"
           }
         }
       ]
@@ -161,7 +161,7 @@
       "licenses": [
         {
           "license": {
-            "name": "Apache Software License"
+            "id": "Apache-2.0"
           }
         }
       ]

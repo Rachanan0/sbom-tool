@@ -13,18 +13,39 @@ def _fetch(name, version):
         return None
 
 
+SPDX = {
+    "MIT": "MIT", "MIT License": "MIT",
+    "Apache Software License": "Apache-2.0", "Apache 2.0": "Apache-2.0",
+    "Apache License 2.0": "Apache-2.0", "Apache-2.0": "Apache-2.0",
+    "BSD License": "BSD-3-Clause", "BSD": "BSD-3-Clause",
+    "BSD-3-Clause": "BSD-3-Clause", "BSD-2-Clause": "BSD-2-Clause",
+    "ISC License (ISCL)": "ISC", "ISC": "ISC",
+    "Mozilla Public License 2.0 (MPL 2.0)": "MPL-2.0",
+    "GNU General Public License v3 (GPLv3)": "GPL-3.0-only",
+    "GNU General Public License v2 (GPLv2)": "GPL-2.0-only",
+    "GNU Lesser General Public License v3 (LGPLv3)": "LGPL-3.0-only",
+    "Python Software Foundation License": "PSF-2.0",
+    "The Unlicense (Unlicense)": "Unlicense",
+}
+
+
+def _entry(name):
+    spdx = SPDX.get(name)
+    return {"license": {"id": spdx}} if spdx else {"license": {"name": name}}
+
+
 def _license_for(info):
     expr = (info.get("license_expression") or "").strip()
     if expr:
         if re.search(r"\s(OR|AND|WITH)\s", expr):
             return {"expression": expr}
-        return {"license": {"id": expr}}
+        return _entry(expr)
     for c in info.get("classifiers") or []:
         if c.startswith("License ::") and not c.endswith("OSI Approved"):
-            return {"license": {"name": c.split("::")[-1].strip()}}
+            return _entry(c.split("::")[-1].strip())
     lic = (info.get("license") or "").strip()
     if lic and len(lic) <= 100 and "\n" not in lic:
-        return {"license": {"name": lic}}
+        return _entry(lic)
     return None
 
 
