@@ -2,5 +2,5 @@
 requests==2.31.0 \
     --hash=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 flask[async]>=2.0 ; python_version >= "3.8"
-Django_Rest.Framework==3.14.0
+djangorestframework==3.14.0
 -r extra.txt

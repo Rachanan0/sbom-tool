@@ -33,7 +33,7 @@ jobs:
       - name: Generate SBOM
         run: |
           . .venv/bin/activate
-          sbom-tool scan examples/sample -n demo -o sbom.cdx.json
+          sbom-tool scan examples/sample -n demo --licenses -o sbom.cdx.json
 
       - name: Check vulnerabilities (OSV)
         # The sample project has known-vulnerable versions on purpose, so this
